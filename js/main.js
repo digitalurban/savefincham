@@ -6,7 +6,14 @@
 
   /* ---- hero horizon: sit the landscape just under the headline ---- */
   const hero = $('.hero'), h1 = $('.hero h1');
-  const setHz = () => { if (!hero || !h1) return; const hz = h1.getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 28; hero.style.setProperty('--hz', Math.round(hz) + 'px'); };
+  const land = $('.hero-land');
+  const setHz = () => {
+    if (!hero || !h1) return;
+    const narrow = innerWidth < 861;
+    const hz = h1.getBoundingClientRect().bottom - hero.getBoundingClientRect().top + (narrow ? 70 : 28);
+    hero.style.setProperty('--hz', Math.round(hz) + 'px');
+    if (land) land.setAttribute('preserveAspectRatio', narrow ? 'xMaxYMin slice' : 'xMinYMin slice');
+  };
   setHz(); addEventListener('resize', setHz); document.fonts && document.fonts.ready.then(setHz);
 
   /* ---- mobile menu ---- */

@@ -101,7 +101,13 @@ p{margin:0 0 1em}
 .hero-land{top:calc(var(--hz) - 80px);height:200px;clip-path:polygon(0 0,100% 0,100% calc(100% - 90px),0 100%)}
 @media (min-width:861px){.hero .intro{margin-top:150px}}
 .hero .kicker{background:rgba(255,255,255,.65)}
-@media (max-width:860px){.hero-sky,.hero-land{display:none}}
+@media (max-width:860px){
+  .hero::before{display:block;height:calc(var(--hz) + 70px);clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),0 100%)}
+  .hero-top::before{display:none}
+  .hero-top{padding-bottom:0}
+  .hero-land{height:150px;clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),0 100%)}
+  .hero .intro{margin-top:150px}
+}
 
 /* ---------- stats strip ---------- */
 .stats{background:var(--char-2);color:#fff;border-top:1px solid rgba(255,255,255,.06)}
