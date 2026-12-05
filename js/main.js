@@ -1,0 +1,155 @@
+/* Save Fincham — interactions */
+(function () {
+  const C = window.SF_CONFIG || {};
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  /* ---- hero horizon: sit the landscape just under the headline ---- */
+  const hero = $('.hero'), h1 = $('.hero h1');
+  const setHz = () => { if (!hero || !h1) return; const hz = h1.getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 28; hero.style.setProperty('--hz', Math.round(hz) + 'px'); };
+  setHz(); addEventListener('resize', setHz); document.fonts && document.fonts.ready.then(setHz);
+
+  /* ---- mobile menu ---- */
+  const btn = $('.menu-btn'), nav = $('#nav');
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  $$('#nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); }));
+
+  /* ---- active nav link ---- */
+  const links = $$('#nav a[href^="#"]');
+  const secs = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(s => spy.observe(s));
+
+  /* ---- reveal on scroll ---- */
+  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal').forEach(el => rv.observe(el));
+
+  /* ---- countdown ---- */
+  const dl = new Date(C.deadline || '2027-01-08T23:59:00Z');
+  const days = Math.ceil((dl - new Date()) / 864e5);
+  if (days > 0) $('#cd-days').textContent = days;
+  else $('#countdown').hidden = true;
+
+  /* ---- email links ---- */
+  const email = C.email || 'hello@savefincham.org.uk';
+  $$('.js-email').forEach(e => e.textContent = email);
+  $$('.js-mail').forEach(a => a.href = `mailto:${email}?subject=${encodeURIComponent(a.dataset.subject || 'Save Fincham')}`);
+
+  /* ---- share ---- */
+  const url = C.siteUrl || location.href.split('#')[0];
+  const msg = 'Save Fincham: what the Longmarsh data centre and solar farm means for us, and how to get involved';
+  $('#share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg + ' ' + url);
+  $('#share-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+  $('#share-copy').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText(url); e.target.textContent = 'Copied!'; }
+    catch { e.target.textContent = url; }
+    setTimeout(() => e.target.textContent = 'Copy link', 2500);
+  });
+
+  /* ---- simple galleries ---- */
+  function gallery(thumbsSel, mainSel, capSel) {
+    const main = $(mainSel); if (!main) return;
+    $$(thumbsSel + ' button').forEach(b => b.addEventListener('click', () => {
+      $$(thumbsSel + ' button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); main.src = b.dataset.src; main.alt = b.dataset.alt || '';
+      if (capSel) $(capSel).textContent = (b.dataset.alt || '') + '. Independent and unofficial; check anything important against the original documents.';
+    }));
+  }
+  gallery('#viewer-thumbs', '#viewer-main', '#viewer-cap');
+  gallery('#sign-thumbs', '#sign-main');
+
+  /* ---- sign order ---- */
+  const price = () => ($('#o-post').value === 'Board only' && C.signPriceBoardOnly != null) ? C.signPriceBoardOnly : C.signPrice;
+  const gbp = n => '£' + (Number.isInteger(n) ? n : n.toFixed(2));
+  const qty = $('#o-qty');
+  function updateTotal() {
+    const q = Math.max(1, Math.min(20, parseInt(qty.value) || 1)); qty.value = q;
+    const p = price();
+    $('#price').textContent = p == null ? '£TBC' : gbp(p);
+    $('#price-note').textContent = p == null ? 'price to be confirmed' : 'per sign';
+    $('#total').textContent = p == null ? q + (q > 1 ? ' signs' : ' sign') : gbp(p * q);
+  }
+  $$('.qty button').forEach(b => b.addEventListener('click', () => { qty.value = (parseInt(qty.value) || 1) + (+b.dataset.d); updateTotal(); }));
+  qty.addEventListener('input', updateTotal); $('#o-post').addEventListener('change', updateTotal);
+  updateTotal();
+
+  $('#order-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target;
+    const req = $$('[required]', f).filter(i => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
+    $$('[required]', f).forEach(i => i.style.outline = '');
+    if (req.length) { req.forEach(i => i.style.outline = '2px solid #f2b632'); req[0].focus(); return; }
+    const d = Object.fromEntries(new FormData(f));
+    d.total = $('#total').textContent;
+    if (C.orderFormEndpoint) {
+      try {
+        const r = await fetch(C.orderFormEndpoint, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        if (!r.ok) throw 0;
+        $('#form-ok').style.display = 'block'; f.reset(); updateTotal(); return;
+      } catch { /* fall back to email */ }
+    }
+    const body = `Save Fincham sign order\n\nName: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone || '-'}\nAddress: ${d.address}\nQuantity: ${d.quantity}\nPost: ${d.post}\nCollection/delivery: ${d.fulfilment}\nTotal: ${d.total}\nNotes: ${d.notes || '-'}\n`;
+    location.href = `mailto:${email}?subject=${encodeURIComponent('Sign order: ' + d.name + ' (' + d.quantity + ')')}&body=${encodeURIComponent(body)}`;
+    $('#form-ok').textContent = 'Your email app should now open with your order filled in. Just press send.';
+    $('#form-ok').style.display = 'block';
+  });
+
+  /* ---- map ---- */
+  if (!window.L || !$('#map')) return;
+  const map = L.map('map', { scrollWheelZoom: false, zoomControl: false, attributionControl: true }).setView([52.68, 0.42], 11);
+  L.control.zoom({ position: 'topright' }).addTo(map);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+  map.on('click', () => map.scrollWheelZoom.enable());
+
+  const labels = {
+    solar: 'Solar panels (up to 4.5 m)', datacentre_west: 'Data centre campus, 400 kV substation & batteries (up to 25 m)',
+    walpole_substation: 'New substation area at Walpole', substation_bess_east: 'Eastern substation & batteries',
+    cable_buried: 'Underground cable corridor', ohl_50: 'Overhead line corridor (towers up to 50 m)', ohl_35: 'Overhead line corridor (towers up to 35 m)',
+    biodiversity: 'Biodiversity enhancement area', access_track: 'Access track', boundary: 'Official site boundary'
+  };
+  const style = f => {
+    const p = f.properties, k = p.kind;
+    if (k === 'boundary') return { color: '#e3262c', weight: 2.2, fill: false };
+    if (k === 'ohl_50_line' || k === 'ohl_35_line') return { color: '#6a5acd', weight: 3, dashArray: k === 'ohl_35_line' ? '6 5' : null };
+    if (k === 'tower') return { color: '#3c2f8f', weight: 1, fillColor: '#6a5acd', fillOpacity: 1 };
+    return { color: p.color || '#888', weight: 1, fillColor: p.color || '#888', fillOpacity: k === 'datacentre_west' ? .75 : .55 };
+  };
+  const skip = new Set(['boundary_area', 'buffer300', 'other_solar']);
+  let groups = { west: [], east: [], all: [] };
+
+  fetch('data/longmarsh.geojson').then(r => r.json()).then(gj => {
+    const layer = L.geoJSON(gj, {
+      filter: f => !skip.has(f.properties.kind),
+      style,
+      onEachFeature: (f, l) => {
+        const p = f.properties, name = labels[p.kind] || p.name || '';
+        if (name) l.bindPopup(`<strong>${name}</strong>${p.area_ha ? `<br>${Number(p.area_ha).toLocaleString('en-GB')} ha` : ''}${p.height && +p.height > 0 ? `<br>Max height ${p.height} m` : ''}<br><small>Source: EIA Scoping Report, Oct 2026</small>`);
+      }
+    }).addTo(map);
+    const all = layer.getBounds();
+    // West = data centre zone + western solar; East = solar east of ~0.45°E
+    const west = L.latLngBounds([]), east = L.latLngBounds([]);
+    layer.eachLayer(l => {
+      if (!l.getBounds) return;
+      const b = l.getBounds(), k = l.feature.properties.kind;
+      if (!['solar', 'datacentre_west', 'substation_bess_east', 'biodiversity'].includes(k)) return;
+      // split multipolygons by part
+      const parts = l.feature.geometry.type === 'MultiPolygon' ? l.feature.geometry.coordinates : [l.feature.geometry.coordinates];
+      parts.forEach(poly => poly[0].forEach(([x, y]) => { if (x < 0.40) west.extend([y, x]); else if (x > 0.45) east.extend([y, x]); }));
+    });
+    groups = { all, west, east };
+    show('west', false);
+  }).catch(() => { $('#map').innerHTML = '<p style="padding:24px;color:#333">The map could not load here. <a href="https://digitalurban.org/longmarsh-viewer/">Open the Data Viewer</a>.</p>'; });
+
+  function show(v, anim = true) {
+    const b = groups[v]; if (!b || !b.isValid()) return;
+    map.flyToBounds(b, { padding: [30, 30], duration: anim ? 1.1 : 0 });
+    $$('.map-tabs button').forEach(x => x.classList.toggle('on', x.dataset.view === v));
+  }
+  $$('.map-tabs button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+})();
