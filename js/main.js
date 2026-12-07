@@ -73,8 +73,9 @@
   /* ---- sign order (Google Form) ---- */
   const p = C.signPrice;
   if ($('#price')) {
-    $('#price').textContent = p == null ? '£TBC' : '£' + (Number.isInteger(p) ? p : p.toFixed(2));
-    $('#price-note').textContent = p == null ? 'price to be confirmed' : 'per sign';
+    const tbc = C.signPriceTbc && p != null;
+    $('#price').textContent = p == null ? '£TBC' : '£' + (Number.isInteger(p) ? p : p.toFixed(2)) + (tbc ? '*' : '');
+    $('#price-note').textContent = p == null ? 'price to be confirmed' : tbc ? 'per sign (*price tbc)' : 'per sign';
   }
   if (C.orderFormUrl) $$('.js-order').forEach(a => a.href = C.orderFormUrl);
 

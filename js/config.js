@@ -6,7 +6,9 @@ window.SF_CONFIG = {
   email: "hello@savefincham.org.uk",
 
   // Sign price in pounds per sign. Use null to show "£TBC".
-  signPrice: null,          // e.g. 15
+  signPrice: 20,
+  // Set to false once the price is confirmed (removes the * and "tbc")
+  signPriceTbc: true,
 
   // Google Form for sign orders (responses: Google Forms > Save Fincham sign orders)
   orderFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSd2aVk7rMsGkg8LXcpTGPyID9azrH22723LeuXcyAXz_Nv3-g/viewform",
