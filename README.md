@@ -10,7 +10,7 @@ A static site: plain HTML, CSS and JavaScript. No build step, no cookies, no tra
 3. The Longmarsh Data Viewer (links to digitalurban.org/longmarsh-viewer/)
 4. Longmarsh West Site (interactive map from `data/longmarsh.geojson`)
 5. Get involved (incl. countdown to the data centre NPS consultation, 8 Jan 2027)
-6. Print a window poster (A4/A3 PDFs in `assets/posters/`)
+6. Print a window poster (A4 PDF in `assets/posters/`)
 7. Buy a Save Fincham 'estate agent' sign (Google Form: "Save Fincham sign orders" in Andy's Google Forms)
 8. FAQ
 
@@ -31,8 +31,7 @@ A static site: plain HTML, CSS and JavaScript. No build step, no cookies, no tra
 5. Tick "Enforce HTTPS" once the certificate is issued.
 
 ## Files
-- `assets/save-fincham-sign.pdf` — sign artwork (board 610 × 813 mm)
-- `assets/posters/` — A4/A3 window posters (same design as the sign)
+- `assets/posters/` — A4 window poster to print at home
 - `assets/mockups/` — sign mock-ups
 - `assets/viewer/` — screenshots from the Longmarsh Data Viewer
 - `data/longmarsh.geojson` — scheme layers traced from the EIA Scoping Report (Oct 2026)
