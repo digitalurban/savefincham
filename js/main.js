@@ -75,7 +75,9 @@
   if ($('#price')) {
     const tbc = C.signPriceTbc && p != null;
     $('#price').textContent = p == null ? '£TBC' : '£' + (Number.isInteger(p) ? p : p.toFixed(2)) + (tbc ? '*' : '');
-    $('#price-note').textContent = p == null ? 'price to be confirmed' : tbc ? 'per sign (*price tbc)' : 'per sign';
+    const bo = C.signPriceBoardOnly, gbp = n => '£' + (Number.isInteger(n) ? n : n.toFixed(2));
+    $('#price-note').textContent = p == null ? 'price to be confirmed'
+      : 'with a timber post' + (bo != null ? ' · ' + gbp(bo) + (tbc ? '*' : '') + ' board only' : '') + (tbc ? ' (*estimated, tbc)' : '');
   }
   if (C.orderFormUrl) $$('.js-order').forEach(a => a.href = C.orderFormUrl);
 

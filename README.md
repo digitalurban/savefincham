@@ -16,7 +16,7 @@ A static site: plain HTML, CSS and JavaScript. No build step, no cookies, no tra
 
 ## Settings: `js/config.js`
 - `email` — where volunteer/contact emails go (currently `hello@savefincham.org.uk`, set this up or change it)
-- `signPrice` — leave `null` to show "£TBC"
+- `signPrice` / `signPriceBoardOnly` — prices; `signPriceTbc: true` adds the * and "estimated, tbc"
 - `orderFormUrl` — the Google Form used for sign orders; responses are in the form's Responses tab (link it to a Google Sheet there)
 - `deadline` — countdown date
 
@@ -31,7 +31,7 @@ A static site: plain HTML, CSS and JavaScript. No build step, no cookies, no tra
 5. Tick "Enforce HTTPS" once the certificate is issued.
 
 ## Files
-- `assets/save-fincham-sign.pdf` — original sign artwork (620 × 823 mm)
+- `assets/save-fincham-sign.pdf` — sign artwork (board 610 × 813 mm)
 - `assets/posters/` — A4/A3 window posters (same design as the sign)
 - `assets/mockups/` — sign mock-ups
 - `assets/viewer/` — screenshots from the Longmarsh Data Viewer
