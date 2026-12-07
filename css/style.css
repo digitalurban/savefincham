@@ -97,6 +97,8 @@ p{margin:0 0 1em}
 .hero::before{background:linear-gradient(#93c9e6 0,#c9e6f1 calc(var(--hz) * .7),#eaf5e2 var(--hz),#40b93c calc(var(--hz) + 1px))}
 .hero-sky,.hero-land{position:absolute;left:0;width:100%;z-index:-1;pointer-events:none}
 .hero-sky{top:0;height:var(--hz)}
+.hero-church{position:absolute;z-index:-1;pointer-events:none;left:0;top:0;width:82px;height:72px;opacity:0}
+.hero-church.on{opacity:1}
 .hero::before{height:calc(var(--hz) + 120px);clip-path:polygon(0 0,100% 0,100% calc(100% - 90px),0 100%)}
 .hero-land{top:calc(var(--hz) - 80px);height:200px;clip-path:polygon(0 0,100% 0,100% calc(100% - 90px),0 100%)}
 @media (min-width:861px){.hero .intro{margin-top:150px}}

@@ -13,7 +13,34 @@
     const hz = h1.getBoundingClientRect().bottom - hero.getBoundingClientRect().top + (narrow ? 70 : 28);
     hero.style.setProperty('--hz', Math.round(hz) + 'px');
     if (land) land.setAttribute('preserveAspectRatio', narrow ? 'xMaxYMin slice' : 'xMinYMin slice');
+    placeChurch(narrow);
   };
+  // keep the distant church in view: sit it on the horizon in the gap between headline and sign
+  function placeChurch(narrow) {
+    const ch = $('.hero-church'), sign = $('.hero-sign');
+    if (!ch || !land) return;
+    const hr = hero.getBoundingClientRect(), lr = land.getBoundingClientRect();
+    const s = Math.max(lr.width / 1600, lr.height / 240) * (narrow ? 0.85 : 1);
+    const horizon = lr.top - hr.top + 80 * Math.max(lr.width / 1600, lr.height / 240);
+    const w = 82 * s, h = 72 * s;
+    // right edge of the headline text
+    const rg = document.createRange(); rg.selectNodeContents(h1);
+    const textRight = Math.max(...[...rg.getClientRects()].map(r => r.right)) - hr.left;
+    // free stretch of horizon: between headline and sign on desktop, across the width on phones
+    let lo = narrow ? hr.width * 0.08 : textRight + 8;
+    let hi = narrow ? hr.width * 0.92 : (sign ? sign.getBoundingClientRect().left - hr.left - 8 : hr.width * 0.95);
+    if (hi - lo < w) { lo = Math.max(0, hi - w); }
+    // pick the widest gap between trees inside that stretch
+    const trunks = [...land.querySelectorAll('rect[fill="#4a3b2a"]')].map(t => { const r = t.getBoundingClientRect(); return [r.left - hr.left - 26 * s, r.right - hr.left + 26 * s]; })
+      .filter(([a, b]) => b > lo && a < hi).sort((p, q) => p[0] - q[0]);
+    let edges = [lo, ...trunks.flat(), hi], best = [lo, hi], bw = -1;
+    for (let k = 0; k < edges.length; k += 2) { const g = edges[k + 1] - edges[k]; if (g > bw) { bw = g; best = [edges[k], edges[k + 1]]; } }
+    let x = (best[0] + best[1]) / 2 - w / 2;
+    x = Math.max(lo, Math.min(x, hi - w));
+    ch.style.width = w + 'px'; ch.style.height = h + 'px';
+    ch.style.transform = `translate(${Math.round(x)}px, ${Math.round(horizon - 70 * s)}px)`;
+    ch.classList.add('on');
+  }
   setHz(); addEventListener('resize', setHz); document.fonts && document.fonts.ready.then(setHz);
 
   /* ---- mobile menu ---- */
