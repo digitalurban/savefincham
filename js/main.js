@@ -39,7 +39,7 @@
     x = Math.max(lo, Math.min(x, hi - w));
     ch.style.width = w + 'px'; ch.style.height = h + 'px';
     ch.style.transform = `translate(${Math.round(x)}px, ${Math.round(horizon - 70 * s)}px)`;
-    ch.classList.add('on');
+    ch.style.opacity = 1;
   }
   setHz(); addEventListener('resize', setHz); document.fonts && document.fonts.ready.then(setHz);
 
