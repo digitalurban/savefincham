@@ -10,14 +10,14 @@ A static site: plain HTML, CSS and JavaScript. No build step, no cookies, no tra
 3. The Longmarsh Data Viewer (links to digitalurban.org/longmarsh-viewer/)
 4. Longmarsh West Site (interactive map from `data/longmarsh.geojson`)
 5. Get involved (incl. countdown to the data centre NPS consultation, 8 Jan 2027)
-6. Print a banner (PDFs in `assets/banners/`)
-7. Buy a Save Fincham 'estate agent' sign (order form)
+6. Print a window poster (A4/A3 PDFs in `assets/posters/`)
+7. Buy a Save Fincham 'estate agent' sign (Google Form: "Save Fincham sign orders" in Andy's Google Forms)
 8. FAQ
 
 ## Settings: `js/config.js`
-- `email` — where sign orders and volunteer emails go (currently `hello@savefincham.org.uk`, set this up or change it)
-- `signPrice` / `signPriceBoardOnly` — leave `null` to show "£TBC"
-- `orderFormEndpoint` — optional Formspree (or similar) URL. If empty, the order form opens the visitor's email app with the order filled in.
+- `email` — where volunteer/contact emails go (currently `hello@savefincham.org.uk`, set this up or change it)
+- `signPrice` — leave `null` to show "£TBC"
+- `orderFormUrl` — the Google Form used for sign orders; responses are in the form's Responses tab (link it to a Google Sheet there)
 - `deadline` — countdown date
 
 ## Publishing on GitHub Pages
@@ -32,7 +32,7 @@ A static site: plain HTML, CSS and JavaScript. No build step, no cookies, no tra
 
 ## Files
 - `assets/save-fincham-sign.pdf` — original sign artwork (620 × 823 mm)
-- `assets/banners/` — 3000×1000 mm and 2440×915 mm banners (full-size PDFs, QR → https://savefincham.org.uk/), A4/A3 window posters
+- `assets/posters/` — A4/A3 window posters (same design as the sign)
 - `assets/mockups/` — sign mock-ups
 - `assets/viewer/` — screenshots from the Longmarsh Data Viewer
 - `data/longmarsh.geojson` — scheme layers traced from the EIA Scoping Report (Oct 2026)

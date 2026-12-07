@@ -70,41 +70,13 @@
   gallery('#viewer-thumbs', '#viewer-main', '#viewer-cap');
   gallery('#sign-thumbs', '#sign-main');
 
-  /* ---- sign order ---- */
-  const price = () => ($('#o-post').value === 'Board only' && C.signPriceBoardOnly != null) ? C.signPriceBoardOnly : C.signPrice;
-  const gbp = n => '£' + (Number.isInteger(n) ? n : n.toFixed(2));
-  const qty = $('#o-qty');
-  function updateTotal() {
-    const q = Math.max(1, Math.min(20, parseInt(qty.value) || 1)); qty.value = q;
-    const p = price();
-    $('#price').textContent = p == null ? '£TBC' : gbp(p);
+  /* ---- sign order (Google Form) ---- */
+  const p = C.signPrice;
+  if ($('#price')) {
+    $('#price').textContent = p == null ? '£TBC' : '£' + (Number.isInteger(p) ? p : p.toFixed(2));
     $('#price-note').textContent = p == null ? 'price to be confirmed' : 'per sign';
-    $('#total').textContent = p == null ? q + (q > 1 ? ' signs' : ' sign') : gbp(p * q);
   }
-  $$('.qty button').forEach(b => b.addEventListener('click', () => { qty.value = (parseInt(qty.value) || 1) + (+b.dataset.d); updateTotal(); }));
-  qty.addEventListener('input', updateTotal); $('#o-post').addEventListener('change', updateTotal);
-  updateTotal();
-
-  $('#order-form').addEventListener('submit', async e => {
-    e.preventDefault();
-    const f = e.target;
-    const req = $$('[required]', f).filter(i => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
-    $$('[required]', f).forEach(i => i.style.outline = '');
-    if (req.length) { req.forEach(i => i.style.outline = '2px solid #f2b632'); req[0].focus(); return; }
-    const d = Object.fromEntries(new FormData(f));
-    d.total = $('#total').textContent;
-    if (C.orderFormEndpoint) {
-      try {
-        const r = await fetch(C.orderFormEndpoint, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
-        if (!r.ok) throw 0;
-        $('#form-ok').style.display = 'block'; f.reset(); updateTotal(); return;
-      } catch { /* fall back to email */ }
-    }
-    const body = `Save Fincham sign order\n\nName: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone || '-'}\nAddress: ${d.address}\nQuantity: ${d.quantity}\nPost: ${d.post}\nCollection/delivery: ${d.fulfilment}\nTotal: ${d.total}\nNotes: ${d.notes || '-'}\n`;
-    location.href = `mailto:${email}?subject=${encodeURIComponent('Sign order: ' + d.name + ' (' + d.quantity + ')')}&body=${encodeURIComponent(body)}`;
-    $('#form-ok').textContent = 'Your email app should now open with your order filled in. Just press send.';
-    $('#form-ok').style.display = 'block';
-  });
+  if (C.orderFormUrl) $$('.js-order').forEach(a => a.href = C.orderFormUrl);
 
   /* ---- map ---- */
   if (!window.L || !$('#map')) return;

@@ -254,6 +254,22 @@ section{padding:110px 0;position:relative}
 .howto span{color:var(--muted);font-size:.93rem;line-height:1.45;display:block}
 @media (max-width:900px){.howto{grid-template-columns:1fr 1fr}}
 
+/* window poster */
+.poster-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
+.poster-grid .pv{padding:40px}
+.poster-side .howto{margin-top:28px;grid-template-columns:1fr 1fr}
+.dl{display:grid;gap:12px}
+.dlbtn{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--char);color:#fff;text-decoration:none;border-radius:14px;padding:18px 22px;transition:transform .15s,box-shadow .15s}
+.dlbtn:hover{transform:translateY(-2px);box-shadow:var(--shadow);color:#fff}
+.dlbtn b{font-size:1.15rem;font-weight:800}
+.dlbtn span{color:#c9ccc3;font-size:.9rem}
+.dlbtn::after{content:"↓";font-weight:900;color:var(--green-2);font-size:1.3rem;margin-left:8px}
+.dlbtn span{margin-left:auto}
+.dlbtn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.dlbtn.ghost span{color:var(--muted)}.dlbtn.ghost::after{color:var(--green-deep)}
+@media (max-width:900px){.poster-grid{grid-template-columns:1fr}.poster-side .howto{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.dlbtn{flex-wrap:wrap}.dlbtn span{margin-left:0;width:100%}.dlbtn::after{position:absolute;right:22px}.dlbtn{position:relative}}
+
 /* sign shop */
 .shop{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
 .gallery .main{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/10;background:#ddd}
