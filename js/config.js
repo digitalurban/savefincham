@@ -6,8 +6,8 @@ window.SF_CONFIG = {
   email: "hello@savefincham.org.uk",
 
   // Sign price in pounds per sign. Use null to show "£TBC".
-  signPrice: 20,            // with a timber post
-  signPriceBoardOnly: 15,   // board only
+  signPrice: 15,            // with a timber post
+  signPriceBoardOnly: 12,   // board only
   // Set to false once the price is confirmed (removes the * and "tbc")
   signPriceTbc: true,
 
