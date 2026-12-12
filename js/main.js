@@ -106,6 +106,9 @@
     $('#price-note').textContent = p == null ? 'price to be confirmed'
       : 'with a timber post' + (bo != null ? ' · ' + gbp(bo) + (tbc ? '*' : '') + ' board only' : '') + (tbc ? ' (*estimated, tbc)' : '');
   }
+  { const g = n => '£' + (Number.isInteger(n) ? n : n.toFixed(2));
+    if (C.signPrice != null) $$('.js-price-post').forEach(e => e.textContent = g(C.signPrice));
+    if (C.signPriceBoardOnly != null) $$('.js-price-board').forEach(e => e.textContent = g(C.signPriceBoardOnly)); }
   if (C.orderFormUrl) $$('.js-order').forEach(a => a.href = C.orderFormUrl);
 
   /* ---- map ---- */
