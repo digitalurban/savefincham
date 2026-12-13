@@ -97,6 +97,15 @@
   gallery('#viewer-thumbs', '#viewer-main', '#viewer-cap');
   gallery('#sign-thumbs', '#sign-main');
 
+
+  /* in-page links: re-check the landing spot once lazy images above have loaded */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
+    let n = 0; const fix = () => { const top = t.getBoundingClientRect().top - 84; if (Math.abs(top) > 40) window.scrollBy({ top, behavior: 'auto' }); if (++n < 3) setTimeout(fix, 700); };
+    setTimeout(fix, 900);
+  });
+
   /* ---- sign order (Google Form) ---- */
   const p = C.signPrice;
   if ($('#price')) {
