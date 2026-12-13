@@ -9,7 +9,7 @@ window.SF_CONFIG = {
   signPrice: 15,            // with a timber post
   signPriceBoardOnly: 12,   // board only
   // Set to false once the price is confirmed (removes the * and "tbc")
-  signPriceTbc: true,
+  signPriceTbc: false,
 
   // Google Form for sign orders (responses: Google Forms > Save Fincham sign orders)
   orderFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSd2aVk7rMsGkg8LXcpTGPyID9azrH22723LeuXcyAXz_Nv3-g/viewform",
