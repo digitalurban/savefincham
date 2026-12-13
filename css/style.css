@@ -361,3 +361,16 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding
 @media (max-width:860px){.intro-sec{padding:64px 0 48px}.intro-grid{grid-template-columns:1fr;gap:24px}}
 .hero .intro a{color:#fff;text-decoration:underline;text-decoration-color:var(--green-2);text-decoration-thickness:2px;text-underline-offset:3px}
 .hero .intro strong{color:#fff}
+
+/* petition band */
+.petition{background:var(--green);color:var(--ink);padding:34px 0}
+.petition-in{display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap}
+.pet-count{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.pet-num{font-size:clamp(2.8rem,6vw,4.4rem);font-weight:900;letter-spacing:-.03em;line-height:1}
+.pet-lbl{font-size:clamp(1.05rem,1.6vw,1.3rem);font-weight:800;max-width:22ch;line-height:1.25}
+.pet-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.pet-cta p{margin:0;max-width:34ch;font-weight:600;line-height:1.45}
+.pet-cta small{display:block;font-weight:500;opacity:.75;margin-top:4px;font-size:.82rem}
+.petition .btn{--bg:var(--ink);--fg:#fff}
+.petition .btn:hover{--bg:#000}
+@media (max-width:700px){.petition{padding:28px 0}.pet-cta .btn{width:100%;justify-content:center}}

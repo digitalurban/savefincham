@@ -14,6 +14,11 @@ window.SF_CONFIG = {
   // Google Form for sign orders (responses: Google Forms > Save Fincham sign orders)
   orderFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSd2aVk7rMsGkg8LXcpTGPyID9azrH22723LeuXcyAXz_Nv3-g/viewform",
 
+  // Petition (change.org). Update the count and date by hand from the petition page.
+  petitionUrl: "https://www.change.org/p/stop-longmarsh-energy-protect-rural-west-norfolk-from-4-700-acre-ai-data-centre-project",
+  petitionCount: 58595,
+  petitionCountDate: "13 December 2026",
+
   // Countdown deadline: government's draft data centre NPS consultation
   deadline: "2027-01-08T23:59:00Z",
 

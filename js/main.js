@@ -109,6 +109,9 @@
   { const g = n => '£' + (Number.isInteger(n) ? n : n.toFixed(2));
     if (C.signPrice != null) $$('.js-price-post').forEach(e => e.textContent = g(C.signPrice));
     if (C.signPriceBoardOnly != null) $$('.js-price-board').forEach(e => e.textContent = g(C.signPriceBoardOnly)); }
+  if (C.petitionUrl) $$('.js-petition').forEach(a => a.href = C.petitionUrl);
+  if (C.petitionCount) $$('.js-pet-count').forEach(e => e.textContent = Number(C.petitionCount).toLocaleString('en-GB'));
+  if (C.petitionCountDate) $$('.js-pet-asof').forEach(e => e.textContent = 'Count as of ' + C.petitionCountDate + '.');
   if (C.orderFormUrl) $$('.js-order').forEach(a => a.href = C.orderFormUrl);
 
   /* ---- map ---- */
